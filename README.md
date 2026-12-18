@@ -2,6 +2,14 @@
 
 A free, open-source Manifest V3 Chrome extension for language learners that displays original and translated subtitles together on YouTube videos—with clause-flowing alignment, 1-click vocabulary saving, and automatic German grammar lookup. No accounts, no subscriptions, and no API keys required.
 
+## Screenshots
+
+![Dual Subtitles on YouTube](store-assets/screenshot-1-dual-subtitles.png)
+
+| 1-Click Vocabulary & German Grammar | Settings & Learner Controls |
+| :---: | :---: |
+| ![Vocabulary Tab](store-assets/screenshot-2-vocabulary.png) | ![Settings Tab](store-assets/screenshot-3-settings.png) |
+
 ## Features
 
 - **Dual Subtitle Overlay:** Displays the original subtitle on top and its translation right below inside the YouTube video player (works in default, theater, and fullscreen modes).
