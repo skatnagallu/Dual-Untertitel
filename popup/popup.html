@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Dual Subtitles</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+          <line x1="6" y1="10" x2="18" y2="10" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="6" y1="14.5" x2="15" y2="14.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Dual Subtitles</h1>
+        <p class="subtitle">YouTube Language Learner</p>
+      </div>
+    </div>
+    <label class="switch" aria-label="Enable Dual Subtitles">
+      <input type="checkbox" id="enabledToggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Extension sections">
+    <button
+      type="button"
+      class="tab-btn active"
+      id="tabSettingsBtn"
+      role="tab"
+      aria-selected="true"
+      aria-controls="settingsPanel"
+    >
+      Settings
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      id="tabVocabBtn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="vocabPanel"
+    >
+      Vocabulary <span class="tab-badge" id="vocabCountBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- SETTINGS TAB -->
+  <div id="settingsPanel" role="tabpanel" aria-labelledby="tabSettingsBtn">
+    <section class="status-card" id="statusCard">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-title" id="statusTitle">Checking YouTube tab…</span>
+      </div>
+      <p class="status-detail" id="statusDetail"></p>
+      <div class="download-row" id="chromeDownloadRow" hidden>
+        <button type="button" id="downloadModelBtn" class="btn-accent">
+          Download Chrome AI Model
+        </button>
+        <span class="download-progress" id="downloadProgress"></span>
+      </div>
+    </section>
+
+    <main class="controls">
+      <div class="field">
+        <label for="targetLangSelect">Translate into (bottom line)</label>
+        <select id="targetLangSelect"></select>
+      </div>
+
+      <div class="field">
+        <label for="engineSelect">Translation engine</label>
+        <select id="engineSelect">
+          <option value="auto">Smart Built-in (Native → YouTube → Chrome AI)</option>
+          <option value="youtube">YouTube Built-in (Native → Auto-translate)</option>
+          <option value="chrome">Chrome On-Device AI (Translator API)</option>
+        </select>
+      </div>
+
+      <div class="field" id="primaryTrackField" hidden>
+        <label for="primaryTrackSelect">Original subtitle track (top line)</label>
+        <select id="primaryTrackSelect"></select>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field">
+        <div class="label-row">
+          <label for="fontSizeRange">Subtitle size</label>
+          <span class="value-badge" id="fontSizeValue">22px</span>
+        </div>
+        <input type="range" id="fontSizeRange" min="14" max="36" step="1">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="bottomOffsetRange">Vertical position</label>
+          <span class="value-badge" id="bottomOffsetValue">56px</span>
+        </div>
+        <input type="range" id="bottomOffsetRange" min="20" max="180" step="4">
+      </div>
+
+      <div class="field">
+        <label>Translation color</label>
+        <div class="swatches" id="colorSwatches" role="radiogroup" aria-label="Translation text color"></div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="toggles-group">
+        <label class="checkbox-row">
+          <input type="checkbox" id="blurSecondaryToggle">
+          <span>Blur translation until hover <small>(practice mode)</small></span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="pauseOnHoverToggle">
+          <span>Auto-pause video while hovering subtitles</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="swapOrderToggle">
+          <span>Show translation on top</span>
+        </label>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="resetBtn" class="btn-link">Reset defaults</button>
+      <span class="version">Click any subtitle word to save · v1.1</span>
+    </footer>
+  </div>
+
+  <!-- VOCABULARY TAB -->
+  <section id="vocabPanel" role="tabpanel" aria-labelledby="tabVocabBtn" hidden>
+    <div class="vocab-toolbar">
+      <input
+        type="search"
+        id="vocabSearchInput"
+        class="vocab-search"
+        placeholder="Search words, translations, examples…"
+        aria-label="Search saved vocabulary"
+      >
+      <div class="vocab-filters" id="vocabPosFilters" role="group" aria-label="Filter by part of speech">
+        <button type="button" class="filter-chip active" data-pos="all">All</button>
+        <button type="button" class="filter-chip" data-pos="Noun">Noun</button>
+        <button type="button" class="filter-chip" data-pos="Verb">Verb</button>
+        <button type="button" class="filter-chip" data-pos="Adjective">Adj</button>
+        <button type="button" class="filter-chip" data-pos="other">Other</button>
+      </div>
+      <div class="vocab-actions">
+        <span class="vocab-summary" id="vocabSummary">0 words</span>
+        <div class="vocab-action-btns">
+          <button type="button" id="exportCsvBtn" class="btn-subtle" disabled>Export CSV</button>
+          <button type="button" id="clearVocabBtn" class="btn-subtle btn-danger" disabled>Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-list" id="vocabList"></div>
+  </section>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/vocab-store.js"></script>
+  <script src="../content/grammar-lookup.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

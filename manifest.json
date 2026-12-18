@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Dual Subtitles for YouTube",
+  "version": "1.1.0",
+  "description": "Show original and translated subtitles on YouTube with 1-click vocabulary saving and German grammar lookup.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://de.wiktionary.org/*",
+    "https://en.wiktionary.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Dual Subtitles for YouTube",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content/page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "shared/defaults.js",
+        "shared/vocab-store.js",
+        "content/subtitle-parser.js",
+        "content/translator.js",
+        "content/grammar-lookup.js",
+        "content/overlay.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
