@@ -94,7 +94,7 @@ English
 ## Privacy Policy
 
 **Privacy Policy URL** [REQUIRED]
-`https://github.com/<your-username>/<your-repo>/blob/main/PRIVACY.md` *(update with your live GitHub repo URL once pushed)*
+`https://github.com/skatnagallu/Dual-Untertitel/blob/main/PRIVACY.md`
 
 ## Distribution
 
@@ -104,16 +104,16 @@ English
 ## Developer Info
 
 **Publisher Name** [REQUIRED]
-`<Your Name or GitHub Handle>`
+`skatnagallu`
 
 **Contact Email** [REQUIRED]
-`<your-email@example.com>`
+`<your-preferred-public-email>` *(enter in the Chrome Web Store Dashboard; left blank here so it isn't exposed in git)*
 
 **Support URL / Email** [RECOMMENDED]
-`https://github.com/<your-username>/<your-repo>/issues`
+`https://github.com/skatnagallu/Dual-Untertitel/issues`
 
 **Homepage URL** [RECOMMENDED]
-`https://github.com/<your-username>/<your-repo>`
+`https://github.com/skatnagallu/Dual-Untertitel`
 
 ## Version History
 
